@@ -2921,6 +2921,9 @@ PrefabInstance:
       addedObject: {fileID: 1073013935}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1073013936}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1073013929}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       insertIndex: -1
@@ -9872,22 +9875,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Procedural_Walking.MovementComponent
   _rigidbody: {fileID: 1073013934}
-  _rightFootRef: {fileID: 1565260252}
-  _leftFootRef: {fileID: 35369676}
+  _movementSpeed: 1
+  _rotationSpeed: 100
+  _moveDirection: {x: 0, y: 0, z: 0}
+--- !u!114 &1073013936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073013925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b587045ab0e277b448666938e70e5805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Procedural_Walking.FootstepController
+  _movementComponent: {fileID: 1073013935}
+  _rightFootRef: {fileID: 1627225358}
+  _leftFootRef: {fileID: 1603075140}
   _rightFootTarget: {fileID: 987189306}
   _leftFootTarget: {fileID: 1201823351}
-  _rightFootRaycastOrigin: {fileID: 28589845}
-  _leftFootRaycastOrigin: {fileID: 988710678}
+  _rightFootRaycastOrigin: {fileID: 1565260252}
+  _leftFootRaycastOrigin: {fileID: 35369676}
   _footGroundOffset: 0.1
-  _movementSpeed: 1
   _minSpeedThreshold: 0.001
-  _footstepSpeedMultiplier: 2.5
+  _footstepSpeedMultiplier: 1.5
   _footstepDistance: 0
-  _minFootstepDistance: 0.2
-  _footstepHeight: 0.15
+  _minFootstepDistance: 0.15
+  _footstepHeight: 0.05
   _raycastDistance: 2
-  _rotationSpeed: 100
-  _raycastAngle: 43
+  _raycastAngle: 30
   _groundMask:
     serializedVersion: 2
     m_Bits: 1
