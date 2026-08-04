@@ -1893,7 +1893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2170,10 +2170,6 @@ PrefabInstance:
     - target: {fileID: -2933139716659438605, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       propertyPath: m_Enabled
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -2933139716659438605, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
-      propertyPath: m_StaticShadowCaster
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2856106301008617939, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       propertyPath: m_Layer
@@ -2906,6 +2902,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1068824393}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1450035660}
     - targetCorrespondingSourceObject: {fileID: -4755744764473243705, guid: e420fb1c301f32f4e9255e20793b8fd1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 35369676}
@@ -9874,10 +9873,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c792caa56b2b7574384ea2725c7ac37d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Procedural_Walking.MovementComponent
+  _groundCheckTransform: {fileID: 1450035660}
   _rigidbody: {fileID: 1073013934}
-  _movementSpeed: 1
+  _movementSpeed: 2
   _rotationSpeed: 100
-  _moveDirection: {x: 0, y: 0, z: 0}
+  _groundCheckDistance: 0.3
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &1073013936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9891,23 +9894,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Procedural_Walking.FootstepController
   _movementComponent: {fileID: 1073013935}
-  _rightFootRef: {fileID: 1627225358}
-  _leftFootRef: {fileID: 1603075140}
   _rightFootTarget: {fileID: 987189306}
   _leftFootTarget: {fileID: 1201823351}
-  _rightFootRaycastOrigin: {fileID: 1565260252}
-  _leftFootRaycastOrigin: {fileID: 35369676}
-  _footGroundOffset: 0.1
-  _minSpeedThreshold: 0.001
-  _footstepSpeedMultiplier: 1.5
-  _footstepDistance: 0
-  _minFootstepDistance: 0.15
-  _footstepHeight: 0.05
-  _raycastDistance: 2
-  _raycastAngle: 30
-  _groundMask:
-    serializedVersion: 2
-    m_Bits: 1
+  _footDistance: 0.1
+  _footstepLength: 0.5
+  _footstepHeight: 0.3
+  _footstepDuration: 0.5
 --- !u!1 &1081614558
 GameObject:
   m_ObjectHideFlags: 0
@@ -11493,7 +11485,7 @@ Transform:
   m_GameObject: {fileID: 1215458621}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.47406, z: 0.325}
+  m_LocalPosition: {x: 0, y: 0.47406, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13567,6 +13559,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441583746}
   m_CullTransparentMesh: 1
+--- !u!1 &1450035659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1450035660}
+  m_Layer: 3
+  m_Name: Ground Check
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1450035660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450035659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1073013927}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1501542651
 GameObject:
   m_ObjectHideFlags: 0
@@ -15094,7 +15117,7 @@ Transform:
   m_GameObject: {fileID: 1691034234}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.47406, z: 0.325}
+  m_LocalPosition: {x: 0, y: 0.47406, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

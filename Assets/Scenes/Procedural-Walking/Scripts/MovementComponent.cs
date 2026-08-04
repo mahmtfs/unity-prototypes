@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,22 +7,45 @@ namespace Procedural_Walking
 {
     public class MovementComponent: MonoBehaviour
     {
-        public Rigidbody _rigidbody;
-        public float _movementSpeed = 5f;
-        public float _rotationSpeed = 100f;
+        [SerializeField] private Transform _groundCheckTransform;
+        [SerializeField] private Rigidbody _rigidbody;
+        [SerializeField] private float _movementSpeed = 5f;
+        [SerializeField] private float _rotationSpeed = 100f;
+        [SerializeField] private float _groundCheckDistance = 0.5f;
+        [SerializeField] private LayerMask _groundMask;
+        private Vector3 _moveDirection = Vector3.zero;
 
-        public Vector3 _moveDirection = Vector3.zero;
+        private float moveZ;
+        private float moveX;
+
+        private bool isGrounded = true;
 
         void Update()
         {
             HandleInput();
         }
 
+        void LateUpdate()
+        {
+            HandleGravity();
+        }
+
+        void FixedUpdate()
+        {
+            if (Physics.Raycast(_groundCheckTransform.position, Vector3.down, _groundCheckDistance, _groundMask)){
+                isGrounded = true;
+            }
+            else
+            {
+                isGrounded = false;
+            }
+        }
+
         void HandleInput()
         {
-            float moveZ = Keyboard.current.wKey.isPressed ? 1 : (Keyboard.current.sKey.isPressed ? -1 : 0);
-            float moveX = Keyboard.current.aKey.isPressed ? -1 : (Keyboard.current.dKey.isPressed ? 1 : 0);
-            
+            moveZ = Keyboard.current.wKey.isPressed ? 1 : (Keyboard.current.sKey.isPressed ? -1 : 0);
+            moveX = Keyboard.current.aKey.isPressed ? -1 : (Keyboard.current.dKey.isPressed ? 1 : 0);
+
             _moveDirection = (transform.forward * moveZ + transform.right * moveX).normalized;
 
             if (_moveDirection.magnitude > 0)
@@ -48,6 +72,42 @@ namespace Procedural_Walking
             {
                 Time.timeScale = 1f;
             }
+        }
+
+        void HandleGravity()
+        {
+            if (!isGrounded)
+            {
+                Vector3 currentVelocity = _rigidbody.linearVelocity;
+                _rigidbody.linearVelocity = new Vector3(currentVelocity.x,
+                                                        -9.81f,
+                                                        currentVelocity.z);
+            }
+        }
+
+        public Vector3 GetMoveDirection()
+        {
+            return _moveDirection;
+        }
+
+        public bool IsMoving()
+        {
+            return _moveDirection.magnitude > 0f;
+        }
+
+        public bool IsMovingBackwards()
+        {
+            return moveZ < 0;
+        }
+
+        public LayerMask GetGroundMask()
+        {
+            return _groundMask;
+        }
+
+        public bool IsGrounded()
+        {
+            return isGrounded;
         }
     }
 }
